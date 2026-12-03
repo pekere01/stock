@@ -255,7 +255,7 @@ export async function loadAuditLogs() {
     const from = logsPage * LOGS_PAGE_SIZE;
     const to   = from + LOGS_PAGE_SIZE - 1;
     const { data, error, count } = await sb.from('stock_movements')
-      .select('*', { count: 'exact' }).order('created_at', { ascending: false }).range(from, to);
+      .select('*', { count: 'exact' }).order('id', { ascending: false }).range(from, to);
     if (error) throw error;
     logsTotalCount = count || 0;
     if (!data || data.length === 0) {

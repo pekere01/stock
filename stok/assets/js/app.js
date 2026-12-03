@@ -1752,7 +1752,8 @@ async function loadHistory() {
   try {
     const typeFilter = document.getElementById('history-filter-type').value;
     const searchQ    = (document.getElementById('history-filter-search').value || '').trim();
-    let q = sb.from('stock_movements').select('*').order('created_at', { ascending: false }).limit(200);
+    // id = işlenme sırası; created_at Mikro kayıtlarında Mikro'nun saati, sıralamayı bozar
+    let q = sb.from('stock_movements').select('*').order('id', { ascending: false }).limit(200);
     if (historyProductId) q = q.eq('product_id', historyProductId);
     if (typeFilter)       q = q.eq('type', typeFilter);
     if (searchQ) {
