@@ -1758,7 +1758,7 @@ async function loadHistory() {
     if (typeFilter)       q = q.eq('type', typeFilter);
     if (searchQ) {
       const safe = searchQ.replace(/[*%,()]/g, '');
-      if (safe) q = q.imatch('product_name', toTurkishSearchPattern(safe));
+      if (safe) q = q.filter('product_name', 'imatch', toTurkishSearchPattern(safe));
     }
     const { data, error } = await q;
     if (error) throw error;
